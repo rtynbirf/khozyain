@@ -1,0 +1,59 @@
+name: canon-lint · СТРАЖ ФОРМЫ (правила 46/40/48)
+
+# Вшивка 24.11.2026 (слово КЛЮЧНИКА: «ДОДЕЛЫВАЙ»): страж краснеет сам,
+# без прогона Хозяина. Три двери:
+#   1) закон репо khozyain (AGENTS.md) — форма: бюджет + однозначность номеров;
+#   2) корень канона SSOT (rtynbirf/rtynbirf AGENTS.md) — правило 46: ≤200 строк,
+#      дублей нет; SSOT читается анонимным raw-запросом (репо публично), с ретраем
+#      (правило 23: антиабьюз-шум лечится ретраем и паузой);
+#   3) канарейка (правило 48 «СТРАЖ УМЕЕТ КРАСНЕТЬ») — каждый такт страж обязан
+#      покраснеть на неисправном образце; не покраснел = страж не проверен = красный.
+# Орган — один источник: scripts/canon_lint.py (правило 27); копий стража не заводить.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'AGENTS.md'
+      - 'scripts/canon_lint.py'
+      - '.github/workflows/canon-lint.yml'
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "33 5 * * *"   # ежедневный такт: страж дышит и без пушей
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: canon-lint
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: забрать орган дома
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (SHA-канон, как весь дом)
+        with:
+          persist-credentials: false
+
+      - name: дверь 1 — закон репо khozyain (правила 46/40)
+        run: python3 scripts/canon_lint.py AGENTS.md 200
+
+      - name: дверь 2 — корень канона SSOT (правило 46: ≤200, дублей нет)
+        run: |
+          ok=0
+          for i in 1 2 3; do
+            if curl -fsSL -H "User-Agent: house-canon-lint" \
+              https://raw.githubusercontent.com/rtynbirf/rtynbirf/main/AGENTS.md \
+              -o /tmp/ssot_agents.md; then ok=1; break; fi
+            echo "raw отдал $?: антиабьюз-шум (правило 23) — пауза и ретрай"; sleep 7
+          done
+          if [ "$ok" != 1 ]; then echo "КРАСНЫЙ: SSOT не прочитан за 3 захода — fail-closed"; exit 2; fi
+          python3 scripts/canon_lint.py /tmp/ssot_agents.md 200
+
+      - name: дверь 3 — канарейка, страж обязан краснеть (правило 48)
+        run: python3 scripts/canon_lint.py --canary
