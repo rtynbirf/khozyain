@@ -1,15 +1,3 @@
-<div align="center">
-
-<a href="https://github.com/rtynbirf/khozyain"><img src="banner.png" width="100%" alt="khozyain — штандарт мастерской в каноне ORNAMENTAL MYTHO-REALISM"></a>
-
-</div>
-
-# ХОЗЯИН ДОМА
-
-<div align="center">
-  <img src="https://cdn.jsdelivr.net/gh/rtynbirf/khozyain@main/banner.png" width="100%" alt="Штандарт khozyain: обсидиан и расплавленное золото, кузня rtynbirf" />
-</div>
-
 <!--ФОРЖ:МУЗА:НАЧАЛО-->
 <div align="center">
   <img src="https://cdn.jsdelivr.net/gh/rtynbirf/khozyain@main/repo-muse.svg" width="100%" alt="Муза khozyain: мастерская ТЁРНЕР · ВИХРЬ, кузня ПОЛИМАТ, раунд 12 · REVE=РЕВО" />
@@ -25,8 +13,40 @@
 
 | ФАЙЛОВ | ПАПОК | КОММИТОВ | ОБНОВЛЕНО | РЕЛИЗОВ |
 |---:|---:|---:|---|---:|
-| 73 | 13 | 246 | 2026-11-24 | 0 |
+| 82 | 17 | 294 | 2026-12-01 | 1 |
 <!--ФОРЖ:ПАСПОРТ:КОНЕЦ-->
+
+# khozyain
+
+<div align="center">
+
+<a href="https://github.com/rtynbirf/khozyain"><img src="banner.png" width="100%" alt="khozyain — штандарт мастерской в каноне ORNAMENTAL MYTHO-REALISM"></a>
+
+</div>
+
+
+
+
+
+# khozyain
+
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/rtynbirf/khozyain@main/.github/social-preview.png" alt="khozyain" width="100%"></p>
+
+<div align="center">
+
+<a href="https://github.com/rtynbirf/khozyain"><img src="banner.png" width="100%" alt="khozyain — штандарт мастерской в каноне ORNAMENTAL MYTHO-REALISM"></a>
+
+</div>
+
+# ХОЗЯИН ДОМА
+
+<div align="center">
+  <img src="https://cdn.jsdelivr.net/gh/rtynbirf/khozyain@main/banner.png" width="100%" alt="Штандарт khozyain: обсидиан и расплавленное золото, кузня rtynbirf" />
+</div>
+
+
+
+
 
 
 
