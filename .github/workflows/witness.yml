@@ -12,12 +12,12 @@ jobs:
     timeout-minutes: 5
     steps:
       # дерево вызывателя (или самого khozyain при прямом запуске)
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # был v4 — канон М-28
         with:
           persist-credentials: false
       # SSOT: механизм достаётся из khozyain, не из вызывающего репо (канон дома)
       - name: SSOT · автомат свидетеля
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # был v4 — канон М-28
         with:
           repository: rtynbirf/khozyain
           ref: main
@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - name: СВИДЕТЕЛЬ РОЯ · конечный автомат
         run: python3 witness-src/witness/witness_fsm.py
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # был v7 — канон М-28
         with:
           name: witness
           path: WITNESS.json

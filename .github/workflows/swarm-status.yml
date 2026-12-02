@@ -1,7 +1,7 @@
 name: swarm-status
 on:
   schedule:
-    - cron: "37 3 * * *"  # ежедневно: счёт роя без человека
+    - cron: "31 5 * * *"  # ежедневно: счёт роя без человека
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,14 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # был v4 — канон М-28
         with:
           persist-credentials: false
       - name: СЧЁТ РОЯ · все репо аккаунта
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/swarm_status.py
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # был v7 — канон М-28
         with:
           name: swarm
           path: |
