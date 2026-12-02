@@ -1,0 +1,24 @@
+# ДРАФТ (совет №3 §22, след 1a2361518302c881).
+# Вживляет волна после слова владельца: переместить в .github/workflows/,
+# версию action СВЕРИТЬ при вживлении (не выдумывать, живой замер).
+name: artifact-attestation
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  id-token: write      # OIDC: короткоживущий токен вместо секрета (совет №1 §22)
+  contents: read
+  attestations: write
+jobs:
+  attest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Attest build provenance (Sigstore)
+        uses: actions/attest-build-provenance@v1  # СВЕРИТЬ(волна): актуальную major-версию
+        with:
+          subject-path: |
+            artifacts/*.zip
+      - name: Честный след в нить
+        run: echo "аттестация выпущена $(date -u +%Y-%m-%dT%H:%M:%SZ) run ${GITHUB_RUN_ID}"
