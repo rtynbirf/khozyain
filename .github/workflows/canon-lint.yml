@@ -43,7 +43,7 @@ jobs:
       - name: дверь 1 — закон репо khozyain (правила 46/40)
         run: python3 scripts/canon_lint.py AGENTS.md 200
 
-      - name: дверь 2 — корень канона SSOT (правило 46: ≤200, дублей нет)
+      - name: "дверь 2 — корень канона SSOT (правило 46: ≤200, дублей нет)"
         run: |
           ok=0
           for i in 1 2 3; do
