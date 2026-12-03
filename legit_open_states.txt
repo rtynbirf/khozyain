@@ -28,3 +28,7 @@ neutral-browser|issue #5 (WPT-метрика)|содержательная во�
 repo-doctrine|issue #60 (НЕДОДЕЛКИ · очередь Доделывателя)|живая очередь такта — закрывается фактами этапов, реестр-нужда постоянна|до полной разрядки этапов (владелец)
 polymath-os|main (Dependabot Updates, dynamic)|Dependabot-прогон не перезапускается через API (422); dependabot.yml тела жив — апдейтер перезапустится по собственному расписанию|2026-12-15T23:59:59Z
 repo-doctrine|main (wave6-t17-manifest-freshness, dynamic)|гейт пересобирает манифест на каждый пуш волны; гонка с ботами (pentad/revo) лечится грейсом A-HUSH 3×60 — транзитные красные не тревога|постоянно (конструкция)
+repo-seed|main (Dependabot Updates, dynamic)|dependabot.yml снят (Д-03, 02.12) — сервис ретирнут, новых прогонов не будет; исторический красный консерв (МГ-04)|постоянно (конструкция)
+uace-polymat|main (Dependabot Updates, dynamic)|то же: dependabot.yml снят, сервис ретирнут (МГ-04)|постоянно (конструкция)
+web-evolution-1991-2026|main (Dependabot Updates, dynamic)|то же: dependabot.yml снят, сервис ретирнут (МГ-04)|постоянно (конструкция)
+polymath-gen|main (Dependency Graph, dynamic)|то же: dependabot.yml снят, сервис ретирнут (МГ-04)|постоянно (конструкция)
