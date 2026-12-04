@@ -3,7 +3,7 @@ name: Пульс дома (self-check слоя)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "3 6 * * 1"   # понедельник 06:03 UTC — еженедельный пульс слоя
+    - cron: "45 5 * * *" * * 1"   # понедельник 06:03 UTC — еженедельный пульс слоя
 
 permissions:
   contents: read
