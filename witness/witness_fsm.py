@@ -176,7 +176,7 @@ def main():
     tape["контрольная_сумма_хопов_sha256"] = hashlib.sha256(
         json.dumps(ctx["hops"], sort_keys=True, ensure_ascii=False).encode()
     ).hexdigest()
-    tape_path.write_text(json.dumps(tape, ensure_ascii=False, indent=1) + "\\n", encoding="utf-8")
+    tape_path.write_text(json.dumps(tape, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("=" * 66)
     print("СВИДЕТЕЛЬ: CLOSED · печать дерева и контрольная сумма всех хопов в WITNESS.json")
     return 0
