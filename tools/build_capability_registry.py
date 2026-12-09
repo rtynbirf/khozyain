@@ -60,7 +60,7 @@ def main():
     if args.previous:
         with open(args.previous,encoding="utf-8") as f: previous={x["id"] for x in json.load(f).get("components",[])}
     result={"schema_version":1,"owner":args.owner,"generated_at":datetime.now(timezone.utc).isoformat().replace("+00:00","Z"),"discovery":{"repository_count":len(repo_rows),"successful_tree_scans":sum("sha" in x for x in repo_rows),"failed_scans":sum("discovery_error" in x for x in repo_rows),"added":sorted(current-previous),"removed":sorted(previous-current),"tree_truncated":sum(x.get("tree_truncated",False) for x in repo_rows)},"capabilities":list(capabilities.values()),"components":components,"edges":edges,"repositories":repo_rows,"limitations":["Workflow files and script candidates are declared/static inventory only.","No HTTP, WebSocket, subprocess, dispatch, or artifact edge is considered observed without run-specific runtime evidence.","Workflow-to-workflow and script-to-API edges require a separate source scanner and runtime instrumentation."]}
-    with open(args.out,"w",encoding="utf-8") as f: json.dump(result,f,ensure_ascii=False,indent=2); f.write("\\n")
+    with open(args.out,"w",encoding="utf-8") as f: json.dump(result,f,ensure_ascii=False,indent=2); f.write("\n")
     print(json.dumps(result["discovery"],ensure_ascii=False))
     return 1 if result["discovery"]["failed_scans"] else 0
 if __name__=="__main__":
