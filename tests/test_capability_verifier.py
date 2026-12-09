@@ -70,6 +70,21 @@ class CapabilityVerifierTests(unittest.TestCase):
         self.assertFalse(result["runtime_edges"][0]["observed"])
         self.assertEqual(result["runtime_edges"][0]["verdict"], "UNVERIFIABLE")
 
+    def test_runtime_edge_without_probe_identity_is_not_observed(self):
+        registry, observations = fixture()
+        del observations["edge_observations"][0]["run_id"]
+        result = verify(registry, observations, SHA, NOW)
+        self.assertFalse(result["runtime_edges"][0]["observed"])
+        self.assertEqual(result["runtime_edges"][0]["verdict"], "UNVERIFIABLE")
+
+    def test_stale_runtime_edge_evidence_is_not_observed(self):
+        registry, observations = fixture()
+        observations["edge_observations"][0]["observed_at"] = "2026-12-01T09:30:00Z"
+        observations["edge_observations"][0]["probe_id"] = "http-contract"
+        result = verify(registry, observations, SHA, NOW)
+        self.assertFalse(result["runtime_edges"][0]["observed"])
+        self.assertEqual(result["runtime_edges"][0]["verdict"], "UNVERIFIABLE")
+
     def test_duplicate_capability_identity_is_rejected(self):
         registry, observations = fixture()
         registry["capabilities"].append(dict(registry["capabilities"][0]))
