@@ -109,6 +109,9 @@ def act_tape(ctx):
         "лента": "WITNESS",
         "версия": "v1.0",
         "репо": repo,
+        "ssot_репо": os.environ.get("WITNESS_SSOT_REPOSITORY", "unknown"),
+        "ssot_ref": os.environ.get("WITNESS_SSOT_REF", "unknown"),
+        "ssot_sha": os.environ.get("WITNESS_SSOT_SHA", "unknown"),
         "ветка": ctx["branch"],
         "head": ctx["head"],
         "дерево": ctx["tree_sha"],
@@ -116,7 +119,7 @@ def act_tape(ctx):
         "печать_дерева": ctx["seal"],
         "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "хопы": ctx["hops"],
-        "подпись": ctx["signature"],
+        "контрольная_сумма_хопов_sha256": ctx["signature"],
         "правило": RULE,
     }
     out = Path("WITNESS.json")
@@ -133,7 +136,7 @@ def write_fail_tape(ctx):
         tape = {"лента": "WITNESS", "версия": "v1.0", "финал": "FAIL",
                 "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "хопы": ctx["hops"],
-                "подпись": hashlib.sha256(json.dumps(ctx["hops"], sort_keys=True, ensure_ascii=False).encode()).hexdigest(),
+                "контрольная_сумма_хопов_sha256": hashlib.sha256(json.dumps(ctx["hops"], sort_keys=True, ensure_ascii=False).encode()).hexdigest(),
                 "правило": RULE}
         Path("WITNESS.json").write_text(json.dumps(tape, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         return True
@@ -167,7 +170,7 @@ def main():
         print("СВИДЕТЕЛЬ: FAIL · " + ("лента-свидетель записана" if ok else "лента не записалась"))
         return 2
     print("=" * 66)
-    print("СВИДЕТЕЛЬ: CLOSED · печать дерева и подпись ленты в WITNESS.json")
+    print("СВИДЕТЕЛЬ: CLOSED · печать дерева и контрольная сумма хопов в WITNESS.json")
     return 0
 
 
