@@ -57,6 +57,7 @@ class CapabilityVerifierTests(unittest.TestCase):
     def test_missing_required_provider_fails(self):
         registry, observations = fixture()
         registry["components"] = [{"id": "api", "provides": ["messaging.send"]}]
+        registry["edges"] = []
         result = verify(registry, observations, SHA, NOW)
         backup = next(x for x in result["capabilities"] if x["capability_id"] == "storage.backup")
         self.assertEqual(backup["verdict"], "FAIL")
