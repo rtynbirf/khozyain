@@ -23,6 +23,11 @@ jobs:
           ref: main
           path: witness-src
           persist-credentials: false
+      - name: Зафиксировать provenance SSOT
+        run: |
+          echo "WITNESS_SSOT_REPOSITORY=rtynbirf/khozyain" >> "$GITHUB_ENV"
+          echo "WITNESS_SSOT_REF=main" >> "$GITHUB_ENV"
+          echo "WITNESS_SSOT_SHA=$(git -C witness-src rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: СВИДЕТЕЛЬ РОЯ · конечный автомат
         run: python3 witness-src/witness/witness_fsm.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # был v7 — канон М-28
