@@ -169,8 +169,16 @@ def main():
         print("=" * 66)
         print("СВИДЕТЕЛЬ: FAIL · " + ("лента-свидетель записана" if ok else "лента не записалась"))
         return 2
+    # Seal the complete transition list, including SIGN->TAPE and TAPE->CLOSED.
+    tape_path = Path("WITNESS.json")
+    tape = json.loads(tape_path.read_text(encoding="utf-8"))
+    tape["хопы"] = ctx["hops"]
+    tape["контрольная_сумма_хопов_sha256"] = hashlib.sha256(
+        json.dumps(ctx["hops"], sort_keys=True, ensure_ascii=False).encode()
+    ).hexdigest()
+    tape_path.write_text(json.dumps(tape, ensure_ascii=False, indent=1) + "\\n", encoding="utf-8")
     print("=" * 66)
-    print("СВИДЕТЕЛЬ: CLOSED · печать дерева и контрольная сумма хопов в WITNESS.json")
+    print("СВИДЕТЕЛЬ: CLOSED · печать дерева и контрольная сумма всех хопов в WITNESS.json")
     return 0
 
 
