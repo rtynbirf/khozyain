@@ -34,7 +34,9 @@ def fixture():
         }],
         "edge_observations": [{
             "edge_id": "api-to-worker", "subject_sha": SHA, "status": "passed",
-            "run_id": "123", "evidence_uri": "artifact://run/123/trace",
+            "run_id": "123", "probe_id": "http-contract",
+            "evidence_uri": "artifact://run/123/trace",
+            "observed_at": "2026-12-09T09:30:00Z",
         }],
     }
     return registry, observations
