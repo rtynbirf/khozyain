@@ -122,11 +122,21 @@ def verify(registry: dict[str, Any], observations: dict[str, Any],
 
     # Runtime edges are reported separately: declarations never imply observation.
     edge_results = []
-    observed_edge_ids = {
-        x.get("edge_id") for x in observations.get("edge_observations", [])
-        if x.get("subject_sha") == subject_sha and x.get("status") == "passed"
-        and x.get("evidence_uri") and x.get("run_id")
-    }
+    observed_edge_ids: set[str] = set()
+    for item in observations.get("edge_observations", []):
+        eid = item.get("edge_id")
+        if eid not in edge_ids or item.get("subject_sha") != subject_sha:
+            continue
+        if item.get("status") != "passed" or not item.get("run_id"):
+            continue
+        if not item.get("probe_id") or not item.get("evidence_uri"):
+            continue
+        observed_at = _utc(item["observed_at"])
+        edge = next(x for x in edges if x["id"] == eid)
+        max_age = int(edge.get("evidence_max_age_seconds", 86400))
+        age = (now - observed_at).total_seconds()
+        if 0 <= age <= max_age:
+            observed_edge_ids.add(eid)
     for edge in sorted(edges, key=lambda x: x["id"]):
         observed = edge["id"] in observed_edge_ids
         edge_results.append({
