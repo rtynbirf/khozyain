@@ -169,7 +169,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         result = verify(_load(args.registry), _load(args.observations), args.subject_sha)
-        Path(args.out).write_text(json.dumps(result, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+        Path(args.out).write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
         print(f"capability-verifier: {exc}", file=sys.stderr)
         return 2
