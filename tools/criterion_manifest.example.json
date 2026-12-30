@@ -1,0 +1,17 @@
+{
+  "_comment": "Пример манифеста критерий-гейта (tools/criterion_gate.py). Скопируйте, поправьте под репозиторий и передайте через --manifest. Любой ключ можно опустить — подставится значение по умолчанию. Неизвестные ключи запрещены (гейт откажет с кодом 3). review_note обязателен при --merge: код-ревью делает вызывающий агент, гейт его не автоматизирует.",
+  "schema_version": 1,
+  "protected_paths": [
+    "AGENTS.md",
+    ".github/**",
+    "*.jsonl",
+    "REPOSITORY_LAW*",
+    "PRODUCTION_PIPELINE*"
+  ],
+  "max_diff_lines": 2000,
+  "max_files": 30,
+  "allowed_check_conclusions": ["success", "skipped"],
+  "require_at_least_one_check": true,
+  "merge_method": "merge",
+  "review_note": "ЧТО ПРОЧИТАНО В ДИФФЕ И ПОЧЕМУ БЕЗОПАСНО: изменение делает то, что заявлено; секретов нет; обхода защиты нет; лишних файлов нет (проверено глазами вызывающего агента, а не гейтом)."
+}
