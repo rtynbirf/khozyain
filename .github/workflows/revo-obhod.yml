@@ -24,7 +24,8 @@ jobs:
           fetch-depth: 0
       - name: дежурный обход (пять вещей)
         run: |
-          if [ -f revo_obhod.py ]; then python3 revo_obhod.py || true; else echo "revo_obhod.py отсутствует — пропуск"; fi
+          test -f revo_obhod.py || { echo "::error::revo_obhod.py отсутствует — обход не может быть засчитан"; exit 1; }
+          python3 revo_obhod.py
       - name: ковка паспорта страницы по контенту
         run: python3 revo_autopilot.py
       - name: самозапись изменений (регенерация на свежем main, 5 попыток — гонка снята, зуб A-HUSH)
